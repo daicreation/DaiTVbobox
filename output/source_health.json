@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-11-28T05:09:11.921980",
+  "checked_at": "2026-11-29T04:08:23.097726",
   "sources": [
     {
       "key": "bfzy",
       "name": "暴風",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 472.1260070800781,
+      "response_time_ms": 301.61404609680176,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -16,7 +16,7 @@
       "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 151.75485610961914,
+      "response_time_ms": 94.07877922058105,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -26,7 +26,7 @@
       "name": "360",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 203.40538024902344,
+      "response_time_ms": 259.1259479522705,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -36,7 +36,7 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 122.59793281555176,
+      "response_time_ms": 111.9375228881836,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -46,7 +46,7 @@
       "name": "量子",
       "health_score": 95.5,
       "availability": 100,
-      "response_time_ms": 1289.2138957977295,
+      "response_time_ms": 842.6783084869385,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -56,7 +56,7 @@
       "name": "索尼",
       "health_score": 40.0,
       "availability": 100,
-      "response_time_ms": 224.06816482543945,
+      "response_time_ms": 122.97224998474121,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
@@ -66,7 +66,7 @@
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 1322.498083114624,
+      "response_time_ms": 641.6006088256836,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
