@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-02T18:44:48.435427",
+  "checked_at": "2026-12-03T22:28:08.633158",
   "sources": [
     {
       "key": "bfzy",
       "name": "暴風",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 286.41343116760254,
+      "response_time_ms": 436.51700019836426,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -16,7 +16,7 @@
       "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 99.87068176269531,
+      "response_time_ms": 351.91869735717773,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -26,7 +26,7 @@
       "name": "360",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 217.58460998535156,
+      "response_time_ms": 159.81388092041016,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -36,7 +36,7 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 120.76759338378906,
+      "response_time_ms": 117.2487735748291,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -46,27 +46,27 @@
       "name": "量子",
       "health_score": 95.5,
       "availability": 100,
-      "response_time_ms": 982.2044372558594,
+      "response_time_ms": 754.4345855712891,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
-    },
-    {
-      "key": "sn",
-      "name": "索尼",
-      "health_score": 40.0,
-      "availability": 100,
-      "response_time_ms": 114.14408683776855,
-      "search_success": 0.0,
-      "detail_success": 0,
-      "play_success": 0.0
     },
     {
       "key": "ff",
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 966.3822650909424,
+      "response_time_ms": 741.0733699798584,
+      "search_success": 0.0,
+      "detail_success": 0,
+      "play_success": 0.0
+    },
+    {
+      "key": "sn",
+      "name": "索尼",
+      "health_score": 35.5,
+      "availability": 100,
+      "response_time_ms": 557.6667785644531,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
