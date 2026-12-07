@@ -53,9 +53,13 @@ def probe(item):
     safe_url = urllib.parse.quote(url, safe=":/?&=%+@,;~-._")
     start = time.monotonic()
     try:
-        result = subprocess.run(["ffprobe", "-v", "error", "-user_agent", "Mozilla/5.0", "-rw_timeout", "8000000", "-analyzeduration", "3000000", "-probesize", "1000000", "-select_streams", "v:0", "-show_entries", "stream=codec_type", "-of", "json", safe_url], capture_output=True, timeout=15)
-        valid = result.returncode == 0 and bool(json.loads(result.stdout).get("streams"))
-    except (subprocess.TimeoutExpired, ValueError):
+        result = subprocess.run(
+            ["ffmpeg", "-v", "error", "-user_agent", "Mozilla/5.0", "-rw_timeout", "8000000",
+             "-i", safe_url, "-map", "0:v:0", "-frames:v", "30", "-f", "null", "-"],
+            capture_output=True, timeout=25,
+        )
+        valid = result.returncode == 0
+    except subprocess.TimeoutExpired:
         valid = False
     return name, url, valid, round(time.monotonic() - start, 2)
 
@@ -83,13 +87,7 @@ def main():
     print("Candidates and working streams:", {n: {"tested": sum(x[0] == n for x in results), "working": len(chosen[n])} for n in NAMES})
     if not any(chosen.values()):
         raise SystemExit("No working streams; preserved current playlist")
-    blocks = re.split(r"(?=^#EXTINF:)", current, flags=re.MULTILINE)
-    output = [blocks[0].rstrip("\n")]
-    for block in blocks[1:]:
-        label = block.splitlines()[0]
-        name = channel(label.rsplit(",", 1)[-1])
-        if not name or not chosen[name]:
-            output.append(block.rstrip("\n"))
+    output = ["#EXTM3U"]
     for name, urls in chosen.items():
         for url in urls:
             output.extend([f'#EXTINF:-1 tvg-name="{NAMES[name]}" group-title="體育",{NAMES[name]}', url])
@@ -105,7 +103,7 @@ def main():
     with urllib.request.urlopen(request, timeout=30) as response:
         if not json.load(response).get("success"):
             raise SystemExit("Cloudflare rejected playlist update")
-    print("Published playlist; unchanged channels preserved")
+    print("Published only tested CCTV5, Guangdong Sports and Five Star Sports streams")
 
 
 if __name__ == "__main__":
