@@ -9,6 +9,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Install video probe
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Check streams and update playlist
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
