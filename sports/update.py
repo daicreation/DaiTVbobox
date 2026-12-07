@@ -42,26 +42,46 @@ def entries(text):
         if not line.startswith("#EXTINF:"):
             continue
         following = i + 1
+        options = {}
+        for attribute, key in (("http-user-agent", "user-agent"), ("http-referrer", "referrer")):
+            match = re.search(rf'\b{attribute}="([^"]+)"', line)
+            if match:
+                options[key] = match[1]
+        match = re.search(r'\bhttp-header="Referer=([^"]+)"', line, re.IGNORECASE)
+        if match:
+            options["referrer"] = match[1]
         while following < len(lines) and (not lines[following].strip() or lines[following].startswith("#")):
+            option = re.fullmatch(r"#EXTVLCOPT:http-(user-agent|referrer)=(.+)", lines[following])
+            if option:
+                options[option[1]] = option[2]
+            if lines[following].startswith("#EXTINF:"):
+                break
             following += 1
-        if following < len(lines):
-            yield line, lines[following].strip()
+        if following < len(lines) and not lines[following].startswith("#"):
+            yield line, lines[following].strip(), tuple(sorted(options.items()))
 
 
 def probe(item):
-    name, url = item
+    name, url, options = item
     safe_url = urllib.parse.quote(url, safe=":/?&=%+@,;~-._")
     start = time.monotonic()
+    settings = dict(options)
+    request = ["-user_agent", settings.get("user-agent", "Mozilla/5.0")]
+    if "referrer" in settings:
+        request.extend(["-referer", settings["referrer"]])
     try:
         result = subprocess.run(
-            ["ffmpeg", "-v", "error", "-user_agent", "Mozilla/5.0", "-rw_timeout", "8000000",
+            ["ffmpeg", "-nostdin", "-v", "error", "-progress", "pipe:1",
+             "-protocol_whitelist", "http,https,tcp,tls,crypto",
+             *request, "-rw_timeout", "8000000",
              "-i", safe_url, "-map", "0:v:0", "-frames:v", "30", "-f", "null", "-"],
             capture_output=True, timeout=25,
         )
-        valid = result.returncode == 0
+        frames = re.findall(rb"^frame=\s*(\d+)\s*$", result.stdout, re.MULTILINE)
+        valid = result.returncode == 0 and any(int(count) >= 30 for count in frames)
     except subprocess.TimeoutExpired:
         valid = False
-    return name, url, valid, round(time.monotonic() - start, 2)
+    return item, valid, round(time.monotonic() - start, 2)
 
 
 def main():
@@ -72,25 +92,28 @@ def main():
         feeds = list(pool.map(download, FEEDS))
     candidates = []
     seen = set()
-    for feed in feeds:
-        for label, url in entries(feed):
+    for feed in [current, *feeds]:
+        for label, url, options in entries(feed):
             name = channel(label.rsplit(",", 1)[-1])
-            if name and url.startswith(("http://", "https://")) and (name, url) not in seen:
-                seen.add((name, url))
-                candidates.append((name, url))
+            candidate = (name, url, options)
+            if name and url.startswith(("http://", "https://")) and candidate not in seen:
+                seen.add(candidate)
+                candidates.append(candidate)
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(probe, candidates))
     chosen = {name: [] for name in NAMES}
-    for name, url, valid, seconds in sorted(results, key=lambda row: row[3]):
-        if valid and len(chosen[name]) < 2:
-            chosen[name].append(url)
-    print("Candidates and working streams:", {n: {"tested": sum(x[0] == n for x in results), "working": len(chosen[n])} for n in NAMES})
+    for (name, url, options), valid, seconds in sorted(results, key=lambda row: row[2]):
+        if valid and len(chosen[name]) < 2 and all(url != existing for existing, _ in chosen[name]):
+            chosen[name].append((url, options))
+    print("Candidates and working streams:", {n: {"tested": sum(x[0][0] == n for x in results), "passed": sum(x[0][0] == n and x[1] for x in results), "published": len(chosen[n])} for n in NAMES})
     if not any(chosen.values()):
         raise SystemExit("No working streams; preserved current playlist")
     output = ["#EXTM3U"]
     for name, urls in chosen.items():
-        for url in urls:
-            output.extend([f'#EXTINF:-1 tvg-name="{NAMES[name]}" group-title="體育",{NAMES[name]}', url])
+        for url, options in urls:
+            output.append(f'#EXTINF:-1 tvg-name="{NAMES[name]}" group-title="體育",{NAMES[name]}')
+            output.extend(f"#EXTVLCOPT:http-{key}={value}" for key, value in options)
+            output.append(urllib.parse.quote(url, safe=":/?&=%+@,;~-._"))
     content = "\n".join(output) + "\n"
     if os.environ.get("SPORTS_DRY_RUN") == "1":
         print("Dry run complete, no changes published")
