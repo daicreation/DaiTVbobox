@@ -24,6 +24,8 @@ function buildFallback() {
       { key: 'ff', name: '⚡ 非凡', type: 1, api: `${base}/p/ff`, searchable: 1, quickSearch: 1 },
       { key: 'sn', name: '🎯 索尼', type: 1, api: `${base}/p/sn`, searchable: 1, quickSearch: 1 },
       { key: 'lz', name: '🔮 量子', type: 1, api: `${base}/p/lz`, searchable: 1, quickSearch: 1 },
+      { key: 'gs', name: '⚡ 光速資源', type: 1, api: `${base}/p/gs`, searchable: 1, quickSearch: 1 },
+      { key: 'zy1080', name: '🎬 1080資源', type: 0, api: `${base}/p/zy1080`, searchable: 1, quickSearch: 1 },
       { key: '360', name: '💠 360', type: 1, api: `${base}/p/360`, searchable: 1, quickSearch: 1 },
       { key: 'js', name: '⚡ 極速', type: 1, api: `${base}/p/js`, searchable: 1, quickSearch: 1 },
       { key: 'jy', name: '🦅 金鷹', type: 1, api: `${base}/p/jy`, searchable: 1, quickSearch: 1 },
@@ -103,6 +105,8 @@ function parseRoute(pathname) {
 const PROXY_MAP = {
   bfzy: 'https://bfzyapi.com/api.php/provide/vod',
   lz: 'https://cj.lziapi.com/api.php/provide/vod/',
+  gs: 'https://api.guangsuapi.com/api.php/provide/vod/',
+  zy1080: 'http://api.1080zyku.com/inc/api.php/provide/vod/',
   360: 'https://360zyzz.com/api.php/provide/vod/',
   js: 'https://jszyapi.com/api.php/provide/vod/',
   jy: 'https://jyzyapi.com/provide/vod/',
@@ -115,6 +119,20 @@ async function proxyFiltered(key, search) {
   const target = PROXY_MAP[key];
   if (!target) {
     return json({ code: 0, list: [], class: [] });
+  }
+  if (key === 'zy1080') {
+    try {
+      const response = await fetch(target + search, {
+        headers: { 'User-Agent': 'ChillAITV/1.0' },
+        signal: AbortSignal.timeout(8000),
+      });
+      return new Response(response.body, {
+        status: response.status,
+        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Access-Control-Allow-Origin': '*' },
+      });
+    } catch {
+      return new Response('Upstream unavailable', { status: 502 });
+    }
   }
   return proxyBrowse(search, target);
 }

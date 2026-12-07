@@ -42,6 +42,22 @@
       "quickSearch": 1
     },
     {
+      "key": "gs",
+      "name": "⚡ 光速資源",
+      "type": 1,
+      "api": "https://chilltv.chungchung.online/p/gs",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "zy1080",
+      "name": "🎬 1080資源",
+      "type": 0,
+      "api": "https://chilltv.chungchung.online/p/zy1080",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
       "key": "360",
       "name": "💠 360",
       "type": 1,
