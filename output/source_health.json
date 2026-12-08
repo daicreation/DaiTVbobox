@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-07T04:49:52.570892",
+  "checked_at": "2026-12-08T08:47:26.288731",
   "sources": [
     {
-      "key": "js",
-      "name": "極速",
+      "key": "bfzy",
+      "name": "暴風",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 100.86417198181152,
+      "response_time_ms": 346.59647941589355,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
     },
     {
-      "key": "360",
-      "name": "360",
+      "key": "js",
+      "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 294.25764083862305,
+      "response_time_ms": 85.6790542602539,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -26,17 +26,17 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 130.86485862731934,
+      "response_time_ms": 121.16789817810059,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
     },
     {
-      "key": "bfzy",
-      "name": "暴風",
-      "health_score": 95.5,
+      "key": "360",
+      "name": "360",
+      "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 530.2348136901855,
+      "response_time_ms": 325.8523941040039,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -46,7 +46,7 @@
       "name": "量子",
       "health_score": 95.5,
       "availability": 100,
-      "response_time_ms": 1340.12770652771,
+      "response_time_ms": 1145.3444957733154,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -56,7 +56,7 @@
       "name": "索尼",
       "health_score": 40.0,
       "availability": 100,
-      "response_time_ms": 231.31346702575684,
+      "response_time_ms": 91.77088737487793,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
@@ -66,7 +66,7 @@
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 908.4837436676025,
+      "response_time_ms": 941.4558410644531,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
