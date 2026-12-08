@@ -425,6 +425,31 @@ test('config route falls back to built-in config when GitHub config fetch fails'
   });
 });
 
+test('config route escapes non-ASCII labels for legacy TVBox JSON readers', async () => {
+  const worker = (await workerModulePromise).default;
+  const config = {
+    sites: [
+      { key: 'bfzy', name: '🔥 暴風', type: 1, api: 'https://example.com/api' },
+      { key: 'ik', name: '🎵 iKun', type: 1, api: 'https://example.com/ikun' },
+    ],
+    region: 'shared',
+  };
+
+  await runWithFetchStub((url) => {
+    if (url === GITHUB_CONFIG_URL) {
+      return makeGitHubFileResponse(config);
+    }
+    throw new Error(`Unexpected fetch: ${url}`);
+  }, async () => {
+    const response = await worker.fetch(new Request('https://worker.example/'));
+    const body = await response.text();
+
+    assert.equal(response.headers.get('Content-Type'), 'application/json; charset=utf-8');
+    assert.match(body, /^[\x00-\x7F]*$/);
+    assert.deepEqual(JSON.parse(body), config);
+  });
+});
+
 test('/p/* routes remain direct proxies and do not read hot_tv.json', async () => {
   const worker = (await workerModulePromise).default;
 

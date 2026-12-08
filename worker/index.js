@@ -74,10 +74,10 @@ export default {
     const config = await fetchRepoOutputJson('config.json');
     if (config?.sites?.length > 0) {
       config.sites = config.sites.filter(isAllowedSite);
-      return json(config, 200, 'no-cache');
+      return jsonAsciiSafe(config, 200, 'no-cache');
     }
 
-    return json(buildFallback(), 200, 'no-cache');
+    return jsonAsciiSafe(buildFallback(), 200, 'no-cache');
   },
 };
 
@@ -588,6 +588,20 @@ function isBlockedCategoryEntry(entry) {
 
 function json(data, status = 200, cacheControl = 'public, max-age=300') {
   return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Access-Control-Allow-Origin': '*',
+      'Cache-Control': cacheControl,
+    },
+  });
+}
+
+function jsonAsciiSafe(data, status = 200, cacheControl = 'public, max-age=300') {
+  const body = JSON.stringify(data).replace(/[^\x00-\x7F]/g, (character) => {
+    return `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`;
+  });
+  return new Response(body, {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
