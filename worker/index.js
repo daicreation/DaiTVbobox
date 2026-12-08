@@ -5,8 +5,8 @@
  * - /p/{key}, /hk/p/{key}, /cn/p/{key}: direct source proxy
  */
 const DOMAIN = 'https://chilltv.chungchung.online';
-const GITHUB_OUTPUT_API_BASE = 'https://api.github.com/repos/daicreation/DaiTVbobox/contents/output';
-const GITHUB_FETCH_TIMEOUT_MS = 3000;
+const GITHUB_OUTPUT_RAW_BASE = 'https://raw.githubusercontent.com/daicreation/DaiTVbobox/main/output';
+const GITHUB_FETCH_TIMEOUT_MS = 8000;
 const HOT_TV_KV_KEY = 'hot_tv.json';
 const HOT_TV_CLASS = { type_id: 'hot_tv', type_name: '電視劇' };
 const DOUBAN_REFERER = 'https://m.douban.com/subject_collection/tv_domestic';
@@ -509,24 +509,17 @@ async function proxyImageAsset(url) {
 async function fetchRepoOutputJson(filename) {
   const timeout = createTimeoutSignal(GITHUB_FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(`${GITHUB_OUTPUT_API_BASE}/${filename}`, {
+    const response = await fetch(`${GITHUB_OUTPUT_RAW_BASE}/${filename}`, {
       headers: {
         'User-Agent': 'ChillAITV/1.0',
-        Accept: 'application/vnd.github.v3+json',
+        Accept: 'application/json',
       },
       signal: timeout.signal,
     });
     if (!response.ok) {
       return null;
     }
-
-    const payload = await response.json();
-    const binary = atob((payload.content || '').replace(/\s/g, ''));
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+    return await response.json();
   } catch {
     return null;
   } finally {

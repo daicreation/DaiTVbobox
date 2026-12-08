@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { Buffer } from 'node:buffer';
 
 const workerModulePromise = loadWorkerModule();
-const GITHUB_HOT_TV_URL = 'https://api.github.com/repos/daicreation/DaiTVbobox/contents/output/hot_tv.json';
-const GITHUB_CONFIG_URL = 'https://api.github.com/repos/daicreation/DaiTVbobox/contents/output/config.json';
+const GITHUB_HOT_TV_URL = 'https://raw.githubusercontent.com/daicreation/DaiTVbobox/main/output/hot_tv.json';
+const GITHUB_CONFIG_URL = 'https://raw.githubusercontent.com/daicreation/DaiTVbobox/main/output/config.json';
 const DEFAULT_PROXY_URL = 'https://bfzyapi.com/api.php/provide/vod';
 const CURRENT_WORKER_DOMAIN = 'https://chilltv.chungchung.online';
 const STALE_PROXY_POSTER = 'https://tv.example.com/img?url=https%3A%2F%2Fimg.example.com%2Fhot-show.jpg';
@@ -42,10 +42,6 @@ async function loadWorkerModule() {
   return import(`data:text/javascript;base64,${encoded}`);
 }
 
-function encodeGitHubContent(payload) {
-  return Buffer.from(JSON.stringify(payload), 'utf8').toString('base64');
-}
-
 async function runWithFetchStub(handler, callback) {
   const originalFetch = globalThis.fetch;
   const calls = [];
@@ -70,7 +66,7 @@ function makeJsonResponse(payload, status = 200) {
 }
 
 function makeGitHubFileResponse(payload, status = 200) {
-  return makeJsonResponse({ content: encodeGitHubContent(payload) }, status);
+  return makeJsonResponse(payload, status);
 }
 
 function makeAbortError(message = 'aborted') {
