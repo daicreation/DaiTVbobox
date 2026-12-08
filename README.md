@@ -40,6 +40,10 @@ GitHub Actions (每日 08:00 自動執行)
 上游源 (飯太硬 / 肥貓 / OK / 小蘋果 / 4K專用倉)
 ```
 
+### 維護範圍：Sports M3U
+
+本 repository 和每日工作流只管理 TVBox 的來源、JSON 輸出與 TVBox Worker。Sports M3U 是獨立服務，有自己的程式、測試排程、發布憑證和資料儲存；不要把它的路由、工作流、KV binding 或憑證加回本 repository／TVBox Worker。即使兩個播放入口共用網域，路徑路由也應由各自服務分開管理。Sports M3U 的維護請使用獨立專案文件與對話。
+
 ---
 
 ## 🚀 快速部署
