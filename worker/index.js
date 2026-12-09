@@ -89,7 +89,7 @@ function shenzhenConfig(config) {
     return index < 0 ? priority.length : index;
   };
   const sites = [...config.sites].sort((a, b) => rank(a) - rank(b)).map(site =>
-    site.key === 'chill' ? { ...site, name: '💠 Chill-TV', api: DOMAIN + '/cn/api' } : site);
+    site.key === 'chill' ? { ...site, name: '🧊 Chill-TV', api: DOMAIN + '/cn/api' } : site);
   return { ...config, sites, region: 'cn' };
 }
 
