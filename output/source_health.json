@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-08T08:47:26.288731",
+  "checked_at": "2026-12-09T08:09:04.834646",
   "sources": [
     {
       "key": "bfzy",
       "name": "暴風",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 346.59647941589355,
+      "response_time_ms": 412.0521545410156,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -16,7 +16,7 @@
       "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 85.6790542602539,
+      "response_time_ms": 159.5463752746582,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -26,7 +26,7 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 121.16789817810059,
+      "response_time_ms": 137.66860961914062,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -36,7 +36,7 @@
       "name": "360",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 325.8523941040039,
+      "response_time_ms": 235.82720756530762,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -46,7 +46,7 @@
       "name": "量子",
       "health_score": 95.5,
       "availability": 100,
-      "response_time_ms": 1145.3444957733154,
+      "response_time_ms": 1276.4973640441895,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -56,7 +56,7 @@
       "name": "索尼",
       "health_score": 40.0,
       "availability": 100,
-      "response_time_ms": 91.77088737487793,
+      "response_time_ms": 91.4146900177002,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
@@ -66,7 +66,7 @@
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 941.4558410644531,
+      "response_time_ms": 1414.4556522369385,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
