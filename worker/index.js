@@ -74,12 +74,22 @@ export default {
     const config = await fetchRepoOutputJson('config.json');
     if (config?.sites?.length > 0) {
       config.sites = config.sites.filter(isAllowedSite);
-      return jsonAsciiSafe(config, 200, 'no-cache');
+      return jsonAsciiSafe(url.pathname.replace(/\/+$/, '') === '/cn' ? shenzhenConfig(config) : config, 200, 'no-cache');
     }
 
-    return jsonAsciiSafe(buildFallback(), 200, 'no-cache');
+    const fallback = buildFallback();
+    return jsonAsciiSafe(url.pathname.replace(/\/+$/, '') === '/cn' ? shenzhenConfig(fallback) : fallback, 200, 'no-cache');
   },
 };
+
+function shenzhenConfig(config) {
+  const priority = ['lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js'];
+  const rank = (site) => {
+    const index = priority.indexOf(site.key);
+    return index < 0 ? priority.length : index;
+  };
+  return { ...config, sites: [...config.sites].sort((a, b) => rank(a) - rank(b)), region: 'cn' };
+}
 
 function parseRoute(pathname) {
   const parts = pathname.split('/').filter(Boolean);

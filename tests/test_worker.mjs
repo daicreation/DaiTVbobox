@@ -446,6 +446,19 @@ test('config route escapes non-ASCII labels for legacy TVBox JSON readers', asyn
   });
 });
 
+test('Shenzhen config has independent priority and preserves other sources', async () => {
+  const worker = (await workerModulePromise).default;
+  const keys = ['chill', 'bfzy', 'lz', 'md', 'wj', 'jy', 'ry', 'js', 'ff'];
+  const config = { sites: keys.map((key) => ({ key, name: key, type: 1, api: `https://example.com/${key}` })), region: 'shared' };
+  await runWithFetchStub(() => makeGitHubFileResponse(config), async () => {
+    const cn = await (await worker.fetch(new Request('https://worker.example/cn'))).json();
+    const root = await (await worker.fetch(new Request('https://worker.example/'))).json();
+    assert.equal(cn.region, 'cn');
+    assert.deepEqual(cn.sites.map((site) => site.key), ['lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js', 'chill', 'ff']);
+    assert.deepEqual(root.sites.map((site) => site.key), keys);
+  });
+});
+
 test('/p/* routes remain direct proxies and do not read hot_tv.json', async () => {
   const worker = (await workerModulePromise).default;
 
