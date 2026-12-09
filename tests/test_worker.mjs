@@ -454,8 +454,26 @@ test('Shenzhen config has independent priority and preserves other sources', asy
     const cn = await (await worker.fetch(new Request('https://worker.example/cn'))).json();
     const root = await (await worker.fetch(new Request('https://worker.example/'))).json();
     assert.equal(cn.region, 'cn');
+    assert.equal(cn.sites[0].name, '💠 Chill-TV');
+    assert.equal(cn.sites[0].api, CURRENT_WORKER_DOMAIN + '/cn/api');
     assert.deepEqual(cn.sites.map((site) => site.key), ['chill', 'lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js', 'ff']);
     assert.deepEqual(root.sites.map((site) => site.key), keys);
+  });
+});
+
+test('Shenzhen curated detail prioritizes m3u8 and keeps each line paired with its URLs', async () => {
+  const worker = (await workerModulePromise).default;
+  const fixture = structuredClone(HOT_TV_FIXTURE);
+  const detail = fixture.details.tv_hot_1;
+  detail.vod_play_from = 'liangzi$$$bfzym3u8$$$lzm3u8$$$jinyingm3u8';
+  detail.vod_play_url = ['web', 'storm', 'lz', 'jy'].map(x => 'Ep$https://play.example.com/' + x).join('$$$');
+  await runWithFetchStub(() => makeGitHubFileResponse(fixture), async () => {
+    const req = path => new Request('https://worker.example' + path + '?ac=detail&ids=tv_hot_1');
+    const cn = (await (await worker.fetch(req('/cn/api'))).json()).list[0];
+    const hk = (await (await worker.fetch(req('/hk/api'))).json()).list[0];
+    assert.equal(cn.vod_play_from, 'lzm3u8$$$bfzym3u8$$$jinyingm3u8$$$liangzi');
+    assert.deepEqual(cn.vod_play_url.split('$$$').map(x => x.split('/').at(-1)), ['lz', 'storm', 'jy', 'web']);
+    assert.equal(hk.vod_play_from, detail.vod_play_from);
   });
 });
 

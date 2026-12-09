@@ -48,7 +48,7 @@ export default {
       if (isHotTvDetail(url)) {
         const detailResponse = await serveHotTvDetail(url, env);
         if (detailResponse) {
-          return detailResponse;
+          return url.pathname.split('/').filter(Boolean)[0] === 'cn' ? shenzhenDetail(detailResponse) : detailResponse;
         }
       }
 
@@ -88,7 +88,27 @@ function shenzhenConfig(config) {
     const index = priority.indexOf(site.key);
     return index < 0 ? priority.length : index;
   };
-  return { ...config, sites: [...config.sites].sort((a, b) => rank(a) - rank(b)), region: 'cn' };
+  const sites = [...config.sites].sort((a, b) => rank(a) - rank(b)).map(site =>
+    site.key === 'chill' ? { ...site, name: '💠 Chill-TV', api: DOMAIN + '/cn/api' } : site);
+  return { ...config, sites, region: 'cn' };
+}
+
+async function shenzhenDetail(response) {
+  const data = await response.json();
+  const priority = ['lzm3u8', 'modum3u8', 'bfzym3u8', 'wjm3u8', 'jinyingm3u8', 'rym3u8', 'jsm3u8'];
+  const rank = name => {
+    const i = priority.indexOf(name.trim().toLowerCase().replace(/^jingyingm3u8$/, 'jinyingm3u8'));
+    return i < 0 ? priority.length : i;
+  };
+  for (const item of data.list || []) {
+    const names = String(item.vod_play_from || '').split('$$$');
+    const urls = String(item.vod_play_url || '').split('$$$');
+    if (names.length !== urls.length || urls.some(url => !url.trim())) continue;
+    const order = names.map((_, i) => i).sort((a, b) => rank(names[a]) - rank(names[b]));
+    item.vod_play_from = order.map(i => names[i]).join('$$$');
+    item.vod_play_url = order.map(i => urls[i]).join('$$$');
+  }
+  return json(data, 200, 'no-cache');
 }
 
 function parseRoute(pathname) {
