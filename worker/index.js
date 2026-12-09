@@ -83,7 +83,7 @@ export default {
 };
 
 function shenzhenConfig(config) {
-  const priority = ['lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js'];
+  const priority = ['chill', 'lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js'];
   const rank = (site) => {
     const index = priority.indexOf(site.key);
     return index < 0 ? priority.length : index;

@@ -454,7 +454,7 @@ test('Shenzhen config has independent priority and preserves other sources', asy
     const cn = await (await worker.fetch(new Request('https://worker.example/cn'))).json();
     const root = await (await worker.fetch(new Request('https://worker.example/'))).json();
     assert.equal(cn.region, 'cn');
-    assert.deepEqual(cn.sites.map((site) => site.key), ['lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js', 'chill', 'ff']);
+    assert.deepEqual(cn.sites.map((site) => site.key), ['chill', 'lz', 'md', 'bfzy', 'wj', 'jy', 'ry', 'js', 'ff']);
     assert.deepEqual(root.sites.map((site) => site.key), keys);
   });
 });
