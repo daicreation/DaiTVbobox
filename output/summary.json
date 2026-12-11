@@ -1,27 +1,31 @@
 {
-  "build_time": "2026-12-10 11:48:38",
-  "build_iso": "2026-12-10T11:48:38.477391+00:00",
+  "build_time": "2026-12-11 12:31:38",
+  "build_iso": "2026-12-11T12:31:38.740081+00:00",
   "total_items": 45,
-  "total_sources": 200,
+  "total_sources": 176,
   "availability_rate": "N/A",
   "categories": {
+    "tv": {
+      "total": 0,
+      "sources": 0
+    },
     "movie": {
       "total": 0,
       "sources": 0
     },
-    "tv": {
+    "live": {
+      "total": 16,
+      "sources": 0
+    },
+    "variety": {
       "total": 0,
       "sources": 0
     },
     "hot_tv": {
       "total": 29,
-      "sources": 200
+      "sources": 176
     },
-    "source_health": {
-      "total": 0,
-      "sources": 0
-    },
-    "variety": {
+    "config.hk": {
       "total": 0,
       "sources": 0
     },
@@ -29,12 +33,8 @@
       "total": 0,
       "sources": 0
     },
-    "config.hk": {
+    "source_health": {
       "total": 0,
-      "sources": 0
-    },
-    "live": {
-      "total": 16,
       "sources": 0
     }
   },
