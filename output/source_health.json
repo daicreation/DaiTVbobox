@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-11T12:28:30.794701",
+  "checked_at": "2026-12-12T12:37:50.675779",
   "sources": [
     {
       "key": "bfzy",
       "name": "暴風",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 384.8118782043457,
+      "response_time_ms": 257.9925060272217,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -16,7 +16,7 @@
       "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 54.5504093170166,
+      "response_time_ms": 154.39486503601074,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -26,7 +26,7 @@
       "name": "360",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 228.4688949584961,
+      "response_time_ms": 181.90789222717285,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -36,7 +36,7 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 110.64267158508301,
+      "response_time_ms": 58.563232421875,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -44,9 +44,9 @@
     {
       "key": "lz",
       "name": "量子",
-      "health_score": 75.0,
-      "availability": 0,
-      "response_time_ms": 0,
+      "health_score": 95.5,
+      "availability": 100,
+      "response_time_ms": 784.355878829956,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -56,7 +56,7 @@
       "name": "索尼",
       "health_score": 40.0,
       "availability": 100,
-      "response_time_ms": 62.204837799072266,
+      "response_time_ms": 85.81018447875977,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
@@ -66,7 +66,7 @@
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 1311.2766742706299,
+      "response_time_ms": 631.5388679504395,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
