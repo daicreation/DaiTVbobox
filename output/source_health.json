@@ -1,32 +1,12 @@
 {
-  "checked_at": "2026-12-13T10:27:15.697133",
+  "checked_at": "2026-12-14T11:11:57.193011",
   "sources": [
-    {
-      "key": "bfzy",
-      "name": "暴風",
-      "health_score": 100.0,
-      "availability": 100,
-      "response_time_ms": 322.4446773529053,
-      "search_success": 100.0,
-      "detail_success": 100,
-      "play_success": 100
-    },
     {
       "key": "js",
       "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 191.77484512329102,
-      "search_success": 100.0,
-      "detail_success": 100,
-      "play_success": 100
-    },
-    {
-      "key": "360",
-      "name": "360",
-      "health_score": 100.0,
-      "availability": 100,
-      "response_time_ms": 234.3771457672119,
+      "response_time_ms": 174.3323802947998,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -36,7 +16,17 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 103.62672805786133,
+      "response_time_ms": 214.49804306030273,
+      "search_success": 100.0,
+      "detail_success": 100,
+      "play_success": 100
+    },
+    {
+      "key": "bfzy",
+      "name": "暴風",
+      "health_score": 95.5,
+      "availability": 100,
+      "response_time_ms": 535.6104373931885,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -46,17 +36,27 @@
       "name": "量子",
       "health_score": 95.5,
       "availability": 100,
-      "response_time_ms": 850.3520488739014,
+      "response_time_ms": 1129.986047744751,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
+    },
+    {
+      "key": "360",
+      "name": "360",
+      "health_score": 92.5,
+      "availability": 100,
+      "response_time_ms": 257.27391242980957,
+      "search_success": 100.0,
+      "detail_success": 100,
+      "play_success": 50.0
     },
     {
       "key": "sn",
       "name": "索尼",
       "health_score": 40.0,
       "availability": 100,
-      "response_time_ms": 112.20097541809082,
+      "response_time_ms": 260.9689235687256,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
@@ -66,7 +66,7 @@
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 1112.1976375579834,
+      "response_time_ms": 1029.6056270599365,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
