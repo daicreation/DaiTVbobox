@@ -13,7 +13,7 @@
 #   5. 上傳日誌作為 Artifact
 #
 # 需要的 GitHub Secrets:
-#   - GH_PAT: Personal Access Token (用於 git push)
+#   - GitHub 自帶 GITHUB_TOKEN 用於 git push，無需個人 PAT
 #   - CF_API_TOKEN: (可選) Cloudflare API Token (清除快取)
 #   - CF_ZONE_ID: (可選) Cloudflare Zone ID
 #   - WORKER_DOMAIN: (可選) Worker 域名
@@ -53,6 +53,8 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: write
     name: 🔄 聚合構建
     runs-on: ubuntu-latest
     timeout-minutes: 60  # 最大執行時間 60 分鐘
@@ -74,7 +76,7 @@ jobs:
       - name: 📥 Checkout Repo
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GH_PAT || github.token }}
+          token: ${{ github.token }}
           fetch-depth: 0  # 完整歷史 (用於 git push)
 
       # ============================================================
