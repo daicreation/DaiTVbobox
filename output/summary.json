@@ -1,8 +1,8 @@
 {
-  "build_time": "2026-12-24 03:54:46",
-  "build_iso": "2026-12-24T03:54:46.052727+00:00",
-  "total_items": 46,
-  "total_sources": 174,
+  "build_time": "2026-12-25 03:39:14",
+  "build_iso": "2026-12-25T03:39:14.932562+00:00",
+  "total_items": 45,
+  "total_sources": 171,
   "availability_rate": "N/A",
   "categories": {
     "source_health": {
@@ -11,7 +11,7 @@
     },
     "hot_tv": {
       "total": 29,
-      "sources": 174
+      "sources": 171
     },
     "variety": {
       "total": 0,
@@ -30,7 +30,7 @@
       "sources": 0
     },
     "live": {
-      "total": 17,
+      "total": 16,
       "sources": 0
     },
     "config.hk": {
