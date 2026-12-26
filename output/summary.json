@@ -1,8 +1,8 @@
 {
-  "build_time": "2026-12-25 03:39:14",
-  "build_iso": "2026-12-25T03:39:14.932562+00:00",
+  "build_time": "2026-12-26 03:36:22",
+  "build_iso": "2026-12-26T03:36:22.089624+00:00",
   "total_items": 45,
-  "total_sources": 171,
+  "total_sources": 173,
   "availability_rate": "N/A",
   "categories": {
     "source_health": {
@@ -11,7 +11,7 @@
     },
     "hot_tv": {
       "total": 29,
-      "sources": 171
+      "sources": 173
     },
     "variety": {
       "total": 0,
