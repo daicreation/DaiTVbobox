@@ -28,7 +28,7 @@
   "filters": {},
   "list": [
     {
-      "vod_id": "live_荐片_3032342414488683147",
+      "vod_id": "live_荐片_-8780759370435001113",
       "vod_name": "[直播] 16万•MV",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -46,7 +46,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_3127081203848161392",
+      "vod_id": "live_荐片_-6913977503363564268",
       "vod_name": "[直播] 24live",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -64,7 +64,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_1331687325941790046",
+      "vod_id": "live_荐片_-4913782374755849754",
       "vod_name": "[直播] 360pai",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -82,7 +82,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_-4651430544131343784",
+      "vod_id": "live_荐片_-6848714495533156265",
       "vod_name": "[直播] 515001",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -100,7 +100,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_-7507250500858749306",
+      "vod_id": "live_荐片_4565266078374453890",
       "vod_name": "[直播] 88KQ",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -118,10 +118,10 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_飯太硬CDN_3711706027363767157",
+      "vod_id": "live_瀟灑CDN_51203103416984888",
       "vod_name": "[直播] Kimentanm",
       "vod_pic": "",
-      "vod_remarks": "·飯太硬CDN",
+      "vod_remarks": "·瀟灑CDN",
       "type_name": "直播",
       "vod_year": "",
       "vod_area": "",
@@ -136,7 +136,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_飯太硬CDN_-1815868619287680728",
+      "vod_id": "live_飯太硬CDN_1184018800169715785",
       "vod_name": "[直播] Supprise",
       "vod_pic": "",
       "vod_remarks": "·飯太硬CDN",
@@ -154,7 +154,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_飯太硬CDN_8902087590936568472",
+      "vod_id": "live_飯太硬CDN_4415530430261537721",
       "vod_name": "[直播] YY轮播",
       "vod_pic": "",
       "vod_remarks": "·飯太硬CDN",
@@ -172,7 +172,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_摸魚兒_7148636952608116950",
+      "vod_id": "live_摸魚兒_-8489238026788665232",
       "vod_name": "[直播] superiptv",
       "vod_pic": "",
       "vod_remarks": "·摸魚兒",
@@ -190,7 +190,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_-6336921579860477285",
+      "vod_id": "live_荐片_-8176425982764472253",
       "vod_name": "[直播] yoo体育(python)",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -208,7 +208,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_3706627652215980711",
+      "vod_id": "live_荐片_4740427226583105159",
       "vod_name": "[直播] 快直播体育(python)",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -226,7 +226,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_飯太硬CDN_-2227513327475965097",
+      "vod_id": "live_飯太硬CDN_-1194062906555360133",
       "vod_name": "[直播] 斗鱼一起看",
       "vod_pic": "",
       "vod_remarks": "·飯太硬CDN",
@@ -244,11 +244,11 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_瀟灑CDN_7922591923719039152",
+      "vod_id": "live_俊哥_-6354622595612146122",
       "vod_name": "[直播] 未知頻道",
       "vod_pic": "",
-      "vod_remarks": "·瀟灑CDN",
-      "type_name": "直播",
+      "vod_remarks": "redirect·俊哥",
+      "type_name": "redirect",
       "vod_year": "",
       "vod_area": "",
       "vod_actor": "",
@@ -262,7 +262,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_荐片_3274191621419410219",
+      "vod_id": "live_荐片_1164806210678876929",
       "vod_name": "[直播] 极直播电视(php)",
       "vod_pic": "",
       "vod_remarks": "·荐片",
@@ -280,7 +280,25 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_王二小_-6641623360805371320",
+      "vod_id": "live_俊哥_5564818634083391175",
+      "vod_name": "[直播] 直播",
+      "vod_pic": "",
+      "vod_remarks": "·俊哥",
+      "type_name": "直播",
+      "vod_year": "",
+      "vod_area": "",
+      "vod_actor": "",
+      "vod_director": "",
+      "vod_content": "",
+      "vod_score": "",
+      "vod_play_from": "",
+      "vod_play_url": "",
+      "vod_quality": "未知",
+      "source_count": 0,
+      "source_rank": 0
+    },
+    {
+      "vod_id": "live_王二小_-4867018737670066064",
       "vod_name": "[直播] 综合直播",
       "vod_pic": "",
       "vod_remarks": "·王二小",
@@ -298,7 +316,7 @@
       "source_rank": 0
     },
     {
-      "vod_id": "live_飯太硬CDN_25167882422058791",
+      "vod_id": "live_飯太硬CDN_2935006281869924416",
       "vod_name": "[直播] 虎牙一起看",
       "vod_pic": "",
       "vod_remarks": "·飯太硬CDN",
@@ -316,9 +334,9 @@
       "source_rank": 0
     }
   ],
-  "total": 16,
+  "total": 17,
   "page": 1,
   "pagecount": 1,
   "limit": 50,
-  "update_time": "2026-12-26 03:34:00"
+  "update_time": "2026-12-27 03:02:09"
 }
