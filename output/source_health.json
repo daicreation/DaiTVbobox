@@ -1,12 +1,12 @@
 {
-  "checked_at": "2027-01-01T04:16:04.442958",
+  "checked_at": "2027-01-02T03:50:33.874505",
   "sources": [
     {
       "key": "bfzy",
       "name": "暴風",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 220.5183506011963,
+      "response_time_ms": 299.8061180114746,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -16,7 +16,7 @@
       "name": "極速",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 128.61943244934082,
+      "response_time_ms": 100.03209114074707,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -26,7 +26,7 @@
       "name": "金鷹",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 136.55424118041992,
+      "response_time_ms": 65.88268280029297,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -36,7 +36,7 @@
       "name": "360",
       "health_score": 100.0,
       "availability": 100,
-      "response_time_ms": 216.05348587036133,
+      "response_time_ms": 188.29584121704102,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -44,9 +44,9 @@
     {
       "key": "lz",
       "name": "量子",
-      "health_score": 95.5,
+      "health_score": 91.0,
       "availability": 100,
-      "response_time_ms": 1312.166452407837,
+      "response_time_ms": 3023.1776237487793,
       "search_success": 100.0,
       "detail_success": 100,
       "play_success": 100
@@ -56,7 +56,7 @@
       "name": "索尼",
       "health_score": 40.0,
       "availability": 100,
-      "response_time_ms": 54.00872230529785,
+      "response_time_ms": 69.77677345275879,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
@@ -66,7 +66,7 @@
       "name": "非凡",
       "health_score": 35.5,
       "availability": 100,
-      "response_time_ms": 1246.1590766906738,
+      "response_time_ms": 590.39306640625,
       "search_success": 0.0,
       "detail_success": 0,
       "play_success": 0.0
